@@ -1,0 +1,676 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.cartoon-login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  overflow: hidden;
+  position: relative;
+  background: #f5f0ff;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: #302957;
+}
+
+.classroom-side {
+  position: relative;
+  min-height: 100vh;
+  padding: 55px 45px 30px;
+  background: linear-gradient(145deg, #e8dcff, #dceeff);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.classroom-side::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: #ffffff55;
+  top: -150px;
+  left: -100px;
+}
+
+.classroom-heading {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: slideDown 0.8s ease both;
+}
+
+.welcome-label {
+  display: inline-block;
+  background: white;
+  color: #8057d9;
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.classroom-heading h1 {
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 15px 0 5px;
+  font-weight: 900;
+  color: #48318f;
+  letter-spacing: -2px;
+}
+
+.classroom-heading p {
+  margin: 0;
+  color: #74649f;
+  font-size: 17px;
+}
+
+.classroom-scene {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 10px auto;
+  animation: sceneEnter 1s 0.2s both;
+}
+
+.classroom-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: sceneFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 18px 15px #6854a322);
+}
+
+.scene-sparkle {
+  position: absolute;
+  color: #f5b82e;
+  font-size: 35px;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 10%;
+  left: 15%;
+}
+
+.sparkle-two {
+  top: 30%;
+  right: 7%;
+  animation-delay: 1s;
+}
+
+.classroom-caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+  color: #62548e;
+  font-weight: 700;
+}
+
+.classroom-caption p {
+  margin: 0;
+}
+
+.classroom-caption span {
+  font-size: 22px;
+}
+
+.cartoon-cloud {
+  position: absolute;
+  width: 110px;
+  height: 35px;
+  border-radius: 40px;
+  background: #ffffff99;
+  animation: cloudMove 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.cartoon-cloud::before,
+.cartoon-cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cartoon-cloud::before {
+  width: 45px;
+  height: 45px;
+  left: 18px;
+  bottom: 8px;
+}
+
+.cartoon-cloud::after {
+  width: 58px;
+  height: 58px;
+  right: 13px;
+  bottom: 5px;
+}
+
+.cloud-one {
+  top: 23%;
+  left: -30px;
+}
+
+.cloud-two {
+  bottom: 15%;
+  right: -40px;
+  animation-delay: -5s;
+}
+
+.cartoon-login-side {
+  min-height: 100vh;
+  padding: 45px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #fffdfb;
+  position: relative;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 38px 34px;
+  background: white;
+  border: 2px solid #f0e9ff;
+  border-radius: 28px;
+  box-shadow: 0 18px 55px #6044a018;
+  animation: cardEnter 0.8s 0.1s both;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.login-card:hover {
+  box-shadow: 0 24px 65px #6044a025;
+  transform: translateY(-3px);
+}
+
+.mini-logo {
+  width: 65px;
+  height: 55px;
+  margin: 0 auto 15px;
+  overflow: hidden;
+}
+
+.mini-logo .classroom-art {
+  width: 100%;
+  animation: none;
+}
+
+.owner-badge {
+  display: block;
+  width: fit-content;
+  margin: auto;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #f0eaff;
+  color: #7045d8;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin: 17px 0 8px;
+  color: #35275f;
+  font-size: 27px;
+}
+
+.login-description {
+  text-align: center;
+  color: #89839e;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  margin: 15px 0 8px;
+  color: #484064;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.login-card input {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  background: #fbfaff;
+  border: 1.5px solid #e8e2f4;
+  border-radius: 12px;
+  outline: none;
+  color: #302957;
+  font-size: 14px;
+  transition: 0.25s ease;
+}
+
+.login-card input:hover {
+  border-color: #bca8ec;
+}
+
+.login-card input:focus {
+  background: white;
+  border-color: #865fe2;
+  box-shadow: 0 0 0 4px #865fe21c;
+  transform: translateY(-2px);
+}
+
+.cartoon-password {
+  position: relative;
+}
+
+.cartoon-password input {
+  padding-right: 65px;
+}
+
+.cartoon-password button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #7954d2;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.forgot-password {
+  display: flex;
+  justify-content: flex-end;
+  margin: 13px 0 18px;
+}
+
+.forgot-password button {
+  background: none;
+  border: none;
+  color: #7954d2;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.forgot-password button:hover {
+  text-decoration: underline;
+}
+
+.cartoon-submit {
+  height: 51px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(100deg, #8659dc, #547ce6);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 18px #7954d233;
+  transition: 0.25s ease;
+}
+
+.cartoon-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 23px #7954d244;
+}
+
+.cartoon-submit:active {
+  transform: scale(0.97);
+}
+
+.cartoon-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cartoon-error,
+.cartoon-success {
+  padding: 11px;
+  margin-bottom: 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cartoon-error {
+  background: #fff0f1;
+  color: #a32637;
+}
+
+.cartoon-success {
+  background: #e9fff2;
+  color: #176b43;
+}
+
+.secure-note {
+  text-align: center;
+  color: #918ba3;
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+.copyright-text {
+  position: absolute;
+  bottom: 17px;
+  color: #a19aaf;
+  font-size: 11px;
+}
+
+/* Animations */
+
+@keyframes sceneFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes sceneEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+
+@keyframes cloudMove {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(25px);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .cartoon-login {
+    grid-template-columns: 1fr;
+  }
+
+  .classroom-side {
+    min-height: auto;
+    padding: 35px 20px 10px;
+  }
+
+  .classroom-heading h1 {
+    font-size: 38px;
+  }
+
+  .classroom-heading p {
+    font-size: 14px;
+  }
+
+  .classroom-scene {
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  .classroom-caption {
+    margin-bottom: 15px;
+    font-size: 12px;
+  }
+
+  .cartoon-login-side {
+    min-height: auto;
+    padding: 30px 18px 65px;
+  }
+
+  .login-card {
+    max-width: 430px;
+  }
+
+  .copyright-text {
+    bottom: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .classroom-side {
+    padding-top: 28px;
+  }
+
+  .classroom-heading h1 {
+    font-size: 32px;
+  }
+
+  .classroom-scene {
+    max-width: 350px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .cartoon-login-side {
+    padding: 20px 15px 60px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Modern SmartKaksha Input Redesign */
+
+.cartoon-login-side .login-card form > label {
+  display: block;
+  width: 100%;
+  text-align: left;
+  align-self: flex-start;
+  margin: 18px 0 9px;
+  color: #514477;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cartoon-login-side .login-card input {
+  height: 54px;
+  padding: 0 17px;
+  border: 2px solid #eee8ff;
+  border-radius: 15px;
+  background: #f8f6ff;
+  color: #35275f;
+  font-size: 14px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.cartoon-login-side .login-card input::placeholder {
+  color: #aaa2c0;
+  text-align: left;
+}
+
+.cartoon-login-side .login-card input:hover {
+  background: #f3efff;
+  border-color: #d3c3fa;
+}
+
+.cartoon-login-side .login-card input:focus {
+  background: #ffffff;
+  border-color: #8963e8;
+  box-shadow: 0 0 0 4px #8963e81c;
+  transform: translateY(-2px);
+}
+
+.cartoon-password {
+  width: 100%;
+  position: relative;
+}
+
+.cartoon-password input {
+  padding-right: 72px !important;
+}
+
+.cartoon-password button {
+  right: 14px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #eee8ff;
+  color: #7045d8;
+  transition: all 0.25s ease;
+}
+
+.cartoon-password button:hover {
+  background: #ded1ff;
+}
+
+.forgot-password {
+  margin-top: 12px;
+}
+
+.cartoon-submit {
+  border-radius: 15px;
+  letter-spacing: 0.3px;
+  font-size: 15px;
+}
+
+.cartoon-submit:hover {
+  box-shadow: 0 12px 25px #7954d244;
+}
+
+
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+
+.role-option {
+  min-height: 76px;
+  border: 2px solid #eee8ff;
+  border-radius: 16px;
+  background: #faf8ff;
+  color: #514477;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: 0.25s ease;
+}
+
+.role-option span {
+  font-size: 23px;
+}
+
+.role-option:hover {
+  transform: translateY(-3px);
+  border-color: #bca8ec;
+}
+
+.role-option.active {
+  background: #eee8ff;
+  border-color: #8963e8;
+  color: #7045d8;
+  box-shadow: 0 5px 15px #8963e81c;
+}
+
+.login-illustration {
+  min-height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 65px;
+  animation: sceneFloat 4s ease-in-out infinite;
+}
+
+.illustration-character {
+  font-size: 105px;
+}
+
+.illustration-book,
+.illustration-pencil,
+.illustration-star {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+
+/* SmartKaksha Global Font */
+html,
+body,
+#root,
+.app,
+.cartoon-login,
+button,
+input,
+textarea,
+select,
+option,
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+label,
+a,
+div {
+  font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+}

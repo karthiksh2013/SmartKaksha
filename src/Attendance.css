@@ -1,0 +1,664 @@
+
+/* =================================
+   SMARTKAKSHA ATTENDANCE THEME
+================================= */
+
+.attendance-page {
+  padding: 28px;
+  color: #302750;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  animation: attendanceAppear .45s ease;
+}
+
+.attendance-page * {
+  box-sizing: border-box;
+}
+
+@keyframes attendanceAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
+
+.attendance-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.attendance-eyebrow {
+  color: #927fc8;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.attendance-heading h1 {
+  font-size: 30px;
+  margin: 8px 0;
+  color: #34285c;
+}
+
+.attendance-heading h1 span {
+  display: inline-block;
+  animation: bookFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes bookFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-5px) rotate(5deg);
+  }
+}
+
+.attendance-heading p {
+  margin: 0;
+  color: #9690aa;
+  font-size: 14px;
+}
+
+.selected-date-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  background: #eee9ff;
+  color: #6952bd;
+  font-weight: bold;
+  font-size: 13px;
+  border: 1px solid #e2d9ff;
+}
+
+/* MAIN LAYOUT */
+
+.attendance-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+/* CALENDAR */
+
+.calendar-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fff, #f8f5ff);
+  border: 2px solid #eee6ff;
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(65, 48, 120, .06);
+}
+
+.calendar-doodle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.doodle-star {
+  top: 15px;
+  right: 105px;
+  font-size: 29px;
+  color: #ffce63;
+  animation: doodleSpin 7s linear infinite;
+}
+
+.doodle-pencil {
+  bottom: 65px;
+  right: 13px;
+  font-size: 34px;
+  color: #f0a2be;
+  transform: rotate(-25deg);
+}
+
+.doodle-sparkle {
+  top: 100px;
+  right: 20px;
+  font-size: 24px;
+  color: #80c9d8;
+}
+
+@keyframes doodleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.calendar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-label {
+  color: #9a8ac9;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.calendar-top h2 {
+  margin: 8px 0 0;
+  font-size: 23px;
+  color: #382d61;
+}
+
+.calendar-navigation {
+  display: flex;
+  gap: 9px;
+}
+
+.calendar-navigation button {
+  width: 39px;
+  height: 39px;
+  border: none;
+  border-radius: 13px;
+  background: #eee9ff;
+  color: #7058c7;
+  font-size: 27px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.calendar-navigation button:hover {
+  background: #7962d2;
+  color: white;
+  transform: scale(1.08);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-weekdays {
+  margin-top: 25px;
+}
+
+.calendar-weekdays span {
+  color: #9990b2;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.calendar-grid {
+  margin-top: 13px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid #f0ebfa;
+  border-radius: 13px;
+  background: white;
+  color: #51466f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.calendar-day:hover {
+  background: #eee8ff;
+  border-color: #b9a8f4;
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.calendar-day.today-day {
+  outline: 2px dashed #f3b94f;
+  outline-offset: 2px;
+}
+
+.calendar-day.selected-day {
+  background: #8068dc;
+  color: white;
+  border-color: #8068dc;
+  box-shadow: 0 5px 12px rgba(115, 91, 208, .25);
+}
+
+.calendar-today-button {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 23px;
+  padding: 12px;
+  border: 1px dashed #b6a5e9;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #eee8ff, #e5f4ff);
+  color: #6853b5;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.calendar-today-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(115, 91, 208, .12);
+}
+
+/* SUMMARY PANEL */
+
+.attendance-summary-panel {
+  background: white;
+  border: 2px solid #eee6ff;
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(65, 48, 120, .06);
+}
+
+.summary-eyebrow {
+  color: #9682ca;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.attendance-summary-panel h2 {
+  margin: 10px 0 5px;
+  color: #382d61;
+  font-size: 22px;
+}
+
+.summary-date {
+  color: #a09ab1;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.summary-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
+.summary-stat strong {
+  font-size: 22px;
+}
+
+.total-summary {
+  background: #f1edff;
+  color: #6d58bb;
+}
+
+.present-summary {
+  background: #e9f9ef;
+  color: #21864c;
+}
+
+.absent-summary {
+  background: #fff0f0;
+  color: #d34b54;
+}
+
+.summary-progress {
+  margin-top: 24px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #817995;
+}
+
+.progress-heading strong {
+  color: #6853b5;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 20px;
+  background: #eeeaf7;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9d83eb, #6e9de5);
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+.attendance-percentage {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  color: #8d86a1;
+  font-size: 12px;
+}
+
+.attendance-percentage strong {
+  color: #6d58bb;
+  font-size: 16px;
+}
+
+/* STUDENT LIST */
+
+.attendance-list-card {
+  background: white;
+  border: 2px solid #eee6ff;
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(65, 48, 120, .06);
+}
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.list-heading h2 {
+  margin: 8px 0 5px;
+  color: #382d61;
+  font-size: 22px;
+}
+
+.list-heading p {
+  color: #9690aa;
+  font-size: 13px;
+  margin: 0;
+}
+
+.student-count {
+  background: #eee9ff;
+  color: #6853b5;
+  padding: 10px 15px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.attendance-student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 5px;
+  border-bottom: 1px solid #f0edf6;
+  transition: background .2s ease;
+}
+
+.attendance-student-row:last-child {
+  border-bottom: none;
+}
+
+.attendance-student-row:hover {
+  background: #fcfaff;
+}
+
+.student-details {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.student-avatar {
+  height: 46px;
+  width: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #eee9ff;
+  color: #6853b5;
+  border-radius: 15px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.student-details h3 {
+  margin: 0 0 5px;
+  color: #40365e;
+  font-size: 15px;
+}
+
+.student-details p {
+  margin: 0;
+  color: #a09ab1;
+  font-size: 12px;
+}
+
+.student-attendance-control {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+/* STATUS LABEL */
+
+.attendance-label {
+  min-width: 85px;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.label-present {
+  color: #20834b;
+  background: #e4f8eb;
+}
+
+.label-absent {
+  color: #d34b54;
+  background: #fff0f0;
+}
+
+.label-unmarked {
+  color: #77718d;
+  background: #f0edf6;
+}
+
+/* REFERENCE IMAGE STYLE TOGGLE */
+
+.attendance-toggle {
+  position: relative;
+  width: 92px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 30px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: "Comic Sans MS", cursive;
+  transition: background .25s ease;
+}
+
+.toggle-present {
+  background: #79b83f;
+}
+
+.toggle-absent {
+  background: #b7b7b7;
+}
+
+.toggle-text {
+  position: absolute;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.toggle-present .toggle-text {
+  left: 18px;
+}
+
+.toggle-absent .toggle-text {
+  right: 17px;
+}
+
+.toggle-knob {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .18);
+  transition: left .25s ease;
+}
+
+.toggle-present .toggle-knob {
+  left: 60px;
+}
+
+.toggle-absent .toggle-knob {
+  left: 4px;
+}
+
+.attendance-toggle:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.attendance-toggle:focus-visible {
+  outline: 3px solid #aa96ed;
+  outline-offset: 3px;
+}
+
+/* ERROR AND EMPTY STATES */
+
+.attendance-error {
+  color: #c83232;
+  background: #fff0f0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.attendance-empty {
+  padding: 28px;
+  text-align: center;
+  color: #9992ae;
+  font-size: 14px;
+}
+
+.attendance-footer {
+  text-align: center;
+  color: #aaa1c2;
+  font-size: 12px;
+  padding: 22px 0 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .attendance-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .attendance-page {
+    padding: 15px;
+  }
+
+  .attendance-heading,
+  .list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .selected-date-badge {
+    font-size: 12px;
+  }
+
+  .calendar-card,
+  .attendance-summary-panel,
+  .attendance-list-card {
+    padding: 17px;
+  }
+
+  .calendar-weekdays,
+  .calendar-grid {
+    gap: 6px;
+  }
+
+  .calendar-day {
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .attendance-student-row {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .student-attendance-control {
+    gap: 7px;
+  }
+
+  .attendance-label {
+    min-width: 65px;
+    font-size: 10px;
+    padding: 6px 5px;
+  }
+
+  .attendance-toggle {
+    width: 78px;
+    height: 34px;
+  }
+
+  .toggle-present .toggle-knob {
+    left: 48px;
+  }
+
+  .toggle-present .toggle-text {
+    left: 12px;
+  }
+
+  .toggle-absent .toggle-text {
+    right: 12px;
+  }
+
+  .toggle-knob {
+    width: 26px;
+    height: 26px;
+  }
+
+  .student-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .student-details h3 {
+    font-size: 13px;
+  }
+}
