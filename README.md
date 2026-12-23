@@ -1,16 +1,69 @@
-# React + Vite
+# SmartKaksha 🎓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A Smart Coaching & Student Management Platform**
 
-Currently, two official plugins are available:
+SmartKaksha is a modern web-based coaching management application designed to simplify student records, parent management, attendance tracking, academic performance, and fee management.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Student Management** – Add, update, and manage student records.
+- **Parent Management** – Maintain parent information and student connections.
+- **Attendance Management** – Track and monitor student attendance.
+- **Test Results** – Manage students' academic performance.
+- **Fee Management** – Track paid and pending fees.
+- **Role-Based Dashboards** – Separate experiences for teachers, administrators, and parents.
+- **Firebase Authentication** – Secure user authentication.
+- **Responsive Design** – Designed for desktop and mobile devices.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- React.js
+- Vite
+- JavaScript
+- CSS
+- Firebase Authentication
+- Firebase Realtime Database
+- Vercel (Deployment)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/karthiksh2013/SmartKaksha.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd SmartKaksha
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## 📁 Project Structure
+
+```text
+SmartKaksha/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── Login.jsx
+│   ├── Login.css
+│   ├── Students.jsx
+│   ├── Students.css
+│   ├── Parents
