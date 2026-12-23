@@ -271,17 +271,9 @@ function TeacherDashboard({ isOwner, onLogout }) {
   ]
 
   function renderPage() {
-    if (activePage === 'Students') {
-      return <Students />
-    }
-
-    if (activePage === 'Parents') {
-      return <Parents />
-    }
-
-    if (activePage === 'Attendance') {
-      return <Attendance />
-    }
+    if (activePage === 'Students') return <Students />
+    if (activePage === 'Parents') return <Parents />
+    if (activePage === 'Attendance') return <Attendance />
 
     return (
       <div className="dashboard-home">
@@ -626,6 +618,14 @@ function App() {
 
           const role = tokenResult.claims.role
 
+          if (role === 'parent' && !currentUser.emailVerified) {
+            await signOut(auth)
+            setUser(null)
+            setUserRole(null)
+            setLoading(false)
+            return
+          }
+
           if (role === 'teacher' || role === 'parent') {
             setUser(currentUser)
             setUserRole(role)
@@ -675,9 +675,7 @@ function App() {
     )
   }
 
-  if (!user) {
-    return <Login />
-  }
+  if (!user) return <Login />
 
   if (userRole === 'parent') {
     return <ParentDashboard onLogout={handleLogout} />
