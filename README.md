@@ -66,4 +66,35 @@ SmartKaksha/
 │   ├── Login.css
 │   ├── Students.jsx
 │   ├── Students.css
-│   ├── Parents
+│   ├── Parents.jsx
+│   ├── Attendance.jsx
+│   ├── Attendance.css
+│   ├── firebase.js
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+## 🔐 Security
+
+- Never upload private API credentials, service account keys, or environment secrets.
+- Keep backend credentials in protected environment variables.
+- Use Firebase Database Security Rules to protect student and parent information.
+
+## 📌 Project Status
+
+**Currently in Development**
+
+New features, improvements, and security enhancements are being implemented.
+
+## 👨‍💻 Developer
+
+**Karthik Sharma**
+
+GitHub: [@karthiksh2013](https://github.com/karthiksh2013)
+
+---
+
+*SmartKaksha – Making Coaching Management Smarter.*
