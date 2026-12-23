@@ -3,6 +3,7 @@ import { useState } from 'react'
 import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
+  sendEmailVerification,
   getIdTokenResult,
   signOut,
 } from 'firebase/auth'
@@ -14,8 +15,14 @@ const OWNER_UID = 'Lda4ssGfnzZBAw7LVpYTgxj1eZ32'
 
 export default function Login() {
   const [role, setRole] = useState('teacher')
+  const [mode, setMode] = useState('login')
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [childName, setChildName] = useState('')
+
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -36,20 +43,20 @@ export default function Login() {
 
       const user = credential.user
 
-      // Owner can use either login option.
-      if (user.uid === OWNER_UID) {
+      if (user.uid === OWNER_UID) return
+
+      if (!user.emailVerified) {
+        await signOut(auth)
+        setError('Please verify your email before logging in. Check your inbox.')
         return
       }
 
-      // Other accounts must have a trusted Firebase custom claim.
       const token = await getIdTokenResult(user, true)
       const actualRole = token.claims.role
 
       if (actualRole !== role) {
         await signOut(auth)
-        setError(
-          `This account is not authorized for ${role} login.`
-        )
+        setError(`This account is not authorized for ${role} login.`)
         return
       }
     } catch (err) {
@@ -62,8 +69,56 @@ export default function Login() {
         'auth/network-request-failed': 'Check your internet connection.',
       }
 
+      setError(errors[err.code] || 'Login failed. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleRegister = async (e) => {
+    e.preventDefault()
+    setError('')
+    setMessage('')
+    setLoading(true)
+
+    try {
+      const response = await fetch('/api/parent-register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          childName,
+          password,
+        }),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Registration failed.')
+      }
+
+      const credential = await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      )
+
+      await sendEmailVerification(credential.user)
+      await signOut(auth)
+
+      setMode('login')
+      setPassword('')
+      setMessage(
+        'Account created! A verification link has been sent to your email. Verify it before logging in.'
+      )
+    } catch (err) {
       setError(
-        errors[err.code] || 'Login failed. Please try again.'
+        err.message || 'Registration failed. Please try again.'
       )
     } finally {
       setLoading(false)
@@ -85,6 +140,13 @@ export default function Login() {
     } catch {
       setError('Could not send reset email. Try again.')
     }
+  }
+
+  const switchMode = (newMode) => {
+    setMode(newMode)
+    setError('')
+    setMessage('')
+    setPassword('')
   }
 
   return (
@@ -117,88 +179,205 @@ export default function Login() {
         <div className="login-card">
           <span className="owner-badge">SMARTKAKSHA PORTAL</span>
 
-          <h2>Welcome back!</h2>
+          <h2>
+            {mode === 'register'
+              ? 'Create Parent Account'
+              : 'Welcome back!'}
+          </h2>
+
           <p className="login-description">
-            Select your account type to continue.
+            {mode === 'register'
+              ? 'Verify your details and create your account.'
+              : 'Select your account type to continue.'}
           </p>
 
-          <div className="role-selector">
-            <button
-              type="button"
-              className={role === 'teacher' ? 'role-option active' : 'role-option'}
-              onClick={() => {
-                setRole('teacher')
-                setError('')
-              }}
-            >
-              <span>👩‍🏫</span>
-              Teacher
-            </button>
-
-            <button
-              type="button"
-              className={role === 'parent' ? 'role-option active' : 'role-option'}
-              onClick={() => {
-                setRole('parent')
-                setError('')
-              }}
-            >
-              <span>👨‍👩‍👧</span>
-              Parent
-            </button>
-          </div>
-
-          <form onSubmit={handleLogin}>
-            <label htmlFor="owner-email">Email address</label>
-
-            <input
-              id="owner-email"
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="username"
-              required
-            />
-
-            <label htmlFor="owner-password">Password</label>
-
-            <div className="cartoon-password">
-              <input
-                id="owner-password"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-                required
-              />
+          {mode === 'login' && (
+            <div className="role-selector">
+              <button
+                type="button"
+                className={
+                  role === 'teacher'
+                    ? 'role-option active'
+                    : 'role-option'
+                }
+                onClick={() => {
+                  setRole('teacher')
+                  setError('')
+                }}
+              >
+                <span>👩‍🏫</span>
+                Teacher
+              </button>
 
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
+                className={
+                  role === 'parent'
+                    ? 'role-option active'
+                    : 'role-option'
+                }
+                onClick={() => {
+                  setRole('parent')
+                  setError('')
+                }}
               >
-                {showPassword ? 'Hide' : 'Show'}
+                <span>👨‍👩‍👧</span>
+                Parent
               </button>
             </div>
+          )}
 
-            <div className="forgot-password">
-              <button type="button" onClick={handleForgotPassword}>
-                Forgot password?
+          {mode === 'login' ? (
+            <form onSubmit={handleLogin}>
+              <label htmlFor="owner-email">Email address</label>
+
+              <input
+                id="owner-email"
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="username"
+                required
+              />
+
+              <label htmlFor="owner-password">Password</label>
+
+              <div className="cartoon-password">
+                <input
+                  id="owner-password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+
+              <div className="forgot-password">
+                <button type="button" onClick={handleForgotPassword}>
+                  Forgot password?
+                </button>
+              </div>
+
+              {error && <div className="cartoon-error">{error}</div>}
+              {message && <div className="cartoon-success">{message}</div>}
+
+              <button
+                type="submit"
+                className="cartoon-submit"
+                disabled={loading}
+              >
+                {loading ? 'Signing in...' : "Let's Go! →"}
               </button>
-            </div>
 
-            {error && <div className="cartoon-error">{error}</div>}
-            {message && <div className="cartoon-success">{message}</div>}
+              {role === 'parent' && (
+                <div className="forgot-password">
+                  <button
+                    type="button"
+                    onClick={() => switchMode('register')}
+                  >
+                    New Parent? Create Account
+                  </button>
+                </div>
+              )}
+            </form>
+          ) : (
+            <form onSubmit={handleRegister}>
+              <label htmlFor="parent-name">Parent Full Name</label>
+              <input
+                id="parent-name"
+                type="text"
+                placeholder="Enter parent name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
+                required
+              />
 
-            <button
-              type="submit"
-              className="cartoon-submit"
-              disabled={loading}
-            >
-              {loading ? 'Signing in...' : "Let's Go! →"}
-            </button>
-          </form>
+              <label htmlFor="parent-email">Email address</label>
+              <input
+                id="parent-email"
+                type="email"
+                placeholder="Enter registered email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+              />
+
+              <label htmlFor="parent-phone">Phone Number</label>
+              <input
+                id="parent-phone"
+                type="tel"
+                placeholder="Enter registered phone number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete="tel"
+                required
+              />
+
+              <label htmlFor="child-name">Child's Name</label>
+              <input
+                id="child-name"
+                type="text"
+                placeholder="Enter child's registered name"
+                value={childName}
+                onChange={(e) => setChildName(e.target.value)}
+                required
+              />
+
+              <label htmlFor="new-password">Create Password</label>
+              <div className="cartoon-password">
+                <input
+                  id="new-password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Minimum 8 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+
+              {error && <div className="cartoon-error">{error}</div>}
+              {message && <div className="cartoon-success">{message}</div>}
+
+              <button
+                type="submit"
+                className="cartoon-submit"
+                disabled={loading}
+              >
+                {loading ? 'Creating Account...' : 'Create Account →'}
+              </button>
+
+              <div className="forgot-password">
+                <button
+                  type="button"
+                  onClick={() => switchMode('login')}
+                >
+                  Already registered? Login
+                </button>
+              </div>
+            </form>
+          )}
 
           <div className="secure-note">
             🔒 Secure Account Access
