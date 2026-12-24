@@ -1,3 +1,4 @@
+import process from 'node:process'
 
 import { randomUUID } from 'node:crypto'
 import { initializeApp, cert, getApps } from 'firebase-admin/app'
