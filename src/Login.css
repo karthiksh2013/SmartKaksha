@@ -674,3 +674,10 @@ a,
 div {
   font-family: "Comic Sans MS", "Comic Sans", cursive !important;
 }
+
+
+@media (max-width: 420px) {
+  .role-selector { gap: 7px; }
+  .role-option { min-height: 68px; font-size: 12px; }
+  .role-option span { font-size: 20px; }
+}
