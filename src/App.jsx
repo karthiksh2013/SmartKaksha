@@ -606,6 +606,16 @@ function App() {
 
         try {
           if (currentUser.uid === OWNER_UID) {
+            const selectedRole = sessionStorage.getItem('smartkaksha:selectedLoginRole')
+
+            if (selectedRole !== 'admin') {
+              await signOut(auth)
+              setUser(null)
+              setUserRole(null)
+              setLoading(false)
+              return
+            }
+
             setUser(currentUser)
             setUserRole('owner')
             setLoading(false)
@@ -652,6 +662,7 @@ function App() {
 
   async function handleLogout() {
     try {
+      sessionStorage.removeItem('smartkaksha:selectedLoginRole')
       await signOut(auth)
       setUser(null)
       setUserRole(null)
