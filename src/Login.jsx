@@ -35,6 +35,8 @@ export default function Login() {
     setLoading(true)
 
     try {
+      sessionStorage.setItem('smartkaksha:selectedLoginRole', role)
+
       const credential = await signInWithEmailAndPassword(
         auth,
         email.trim(),
@@ -67,6 +69,7 @@ export default function Login() {
         return
       }
     } catch (err) {
+      sessionStorage.removeItem('smartkaksha:selectedLoginRole')
       const errors = {
         'auth/invalid-credential': 'Email or password is incorrect.',
         'auth/user-not-found': 'Account not found.',
