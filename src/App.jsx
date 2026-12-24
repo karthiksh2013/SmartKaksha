@@ -15,6 +15,7 @@ import Students from './Students.jsx'
 import Parents from './Parents.jsx'
 import Attendance from './Attendance.jsx'
 import Login from './Login.jsx'
+import AdminDashboard from './AdminDashboard.jsx'
 
 const OWNER_UID = 'Lda4ssGfnzZBAw7LVpYTgxj1eZ32'
 
@@ -560,7 +561,7 @@ function TeacherDashboard({ isOwner, onLogout }) {
           <div>
             <h2>{activePage}</h2>
             <p>
-              {isOwner ? 'Admin Dashboard' : 'Teacher Dashboard'}
+              {isOwner ? 'Admin Dashboard' : 'Demo Coaching · Teacher Dashboard'}
             </p>
           </div>
 
@@ -677,17 +678,16 @@ function App() {
 
   if (!user) return <Login />
 
+  if (userRole === 'owner') {
+    return <AdminDashboard onLogout={handleLogout} />
+  }
+
   if (userRole === 'parent') {
     return <ParentDashboard onLogout={handleLogout} />
   }
 
-  if (userRole === 'teacher' || userRole === 'owner') {
-    return (
-      <TeacherDashboard
-        isOwner={userRole === 'owner'}
-        onLogout={handleLogout}
-      />
-    )
+  if (userRole === 'teacher') {
+    return <TeacherDashboard isOwner={false} onLogout={handleLogout} />
   }
 
   return <Login />
