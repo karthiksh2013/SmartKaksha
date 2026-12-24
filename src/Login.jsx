@@ -43,7 +43,13 @@ export default function Login() {
 
       const user = credential.user
 
-      if (user.uid === OWNER_UID) return
+      if (user.uid === OWNER_UID) {
+        if (role !== 'admin') {
+          await signOut(auth)
+          setError('Select Admin to access the Super Admin dashboard.')
+        }
+        return
+      }
 
       if (!user.emailVerified) {
         await signOut(auth)
@@ -54,7 +60,7 @@ export default function Login() {
       const token = await getIdTokenResult(user, true)
       const actualRole = token.claims.role
 
-      if (actualRole !== role) {
+      if (role === 'admin' || actualRole !== role) {
         await signOut(auth)
         setError(`This account is not authorized for ${role} login.`)
         return
