@@ -230,6 +230,18 @@ export default function Login() {
                 <span>👨‍👩‍👧</span>
                 Parent
               </button>
+
+              <button
+                type="button"
+                className={role === 'admin' ? 'role-option active' : 'role-option'}
+                onClick={() => {
+                  setRole('admin')
+                  setError('')
+                }}
+              >
+                <span>🛡️</span>
+                Admin
+              </button>
             </div>
           )}
 
