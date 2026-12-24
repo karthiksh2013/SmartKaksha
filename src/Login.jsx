@@ -45,6 +45,7 @@ export default function Login() {
 
       if (user.uid === OWNER_UID) {
         if (role !== 'admin') {
+          sessionStorage.removeItem('smartkaksha:selectedLoginRole')
           await signOut(auth)
           setError('Select Admin to access the Super Admin dashboard.')
         }
